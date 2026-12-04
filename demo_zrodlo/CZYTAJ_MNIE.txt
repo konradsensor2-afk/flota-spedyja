@@ -1,0 +1,24 @@
+﻿SPEDYCJA FLOTA 2.0 – WERSJA DEMO
+
+PROGRAM DLA SPEDYCJI (komputer)
+1. Rozpakuj ZIP.
+2. Kliknij dwa razy "Uruchom_DEMO.bat" (otworzy się w Google Chrome)
+   albo otwórz plik "Spedycja_Flota_DEMO.html" w Chrome.
+3. Logujesz się automatycznie. Konta demo: admin / spedytor, hasło: demo1234.
+
+Co działa na żywo w demo:
+- Giełda Demo: co 10 sekund nowe ładunki (Giełdy transportowe -> Ładunki z giełd),
+  przewoźnicy sami składają oferty do zlecenia Płock -> Hamburg; po przyjęciu oferty
+  przewoźnik podaje kierowcę i auto.
+- Kierowcy na żywo: symulowani kierowcy wysyłają statusy, pozycje i wiadomości.
+- Mapa 3D: trasy, odcinki płatne, parkingi TIR, ceny paliw (wymaga internetu).
+- Zlecenia, PDF dla przewoźnika, faktury, flota, terminy, koszty i zyski.
+Dane od nowa: Ustawienia -> Wersja demo -> Dane demo od nowa.
+
+APLIKACJA KIEROWCY (telefon lub komputer)
+- Otwórz plik "SF_Kierowca_DEMO.html" w Chrome (na telefonie: wyślij plik i otwórz w Chrome).
+- Kierowca jest zalogowany od razu, trasa GPS jedzie w symulacji Poznań -> Berlin,
+  działa czat (spedytor odpisuje), statusy, zdjęcia, narzędzia i mapa trasy.
+
+Dane demo są przykładowe i zostają tylko w tej przeglądarce. Nic nie jest nigdzie wysyłane.
+Pełna wersja: Twoje dane, prawdziwe giełdy przez API, aplikacja kierowcy na Androida połączona z bazą.

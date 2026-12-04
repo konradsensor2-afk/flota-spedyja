@@ -1,0 +1,44 @@
+﻿SPEDYCJA FLOTA 2.0 – INSTALACJA
+
+CZEGO POTRZEBUJESZ
+- Komputer z Windows i przeglądarką Google Chrome.
+- Internet przy instalacji.
+- Klucz licencji od sprzedawcy (wygląda tak: SF-ABCD-EFGH-JKLM-NPQR).
+
+INSTALACJA
+1. Rozpakuj ten plik ZIP (prawy przycisk -> Wyodrębnij wszystkie).
+2. Kliknij dwa razy "Zainstaluj.bat".
+   Jeśli Windows pokaże "System Windows ochronił komputer": kliknij "Więcej informacji" -> "Uruchom mimo to".
+3. Wpisz klucz licencji. Program pobierze się z serwera.
+4. Na pulpicie i w menu Start pojawi się skrót "Spedycja Flota 2.0".
+
+PIERWSZE URUCHOMIENIE
+- Utwórz konto główne i zapisz kod odzyskiwania.
+- Uzupełnij dane firmy w Ustawieniach.
+
+AKTUALIZACJE
+- Program sam sprawdza nowe wersje przy każdym uruchomieniu ze skrótu i instaluje je
+  w kilka sekund. Twoje dane zostają.
+- W programie: menu "Serwis programu" – wersja, lista zmian, "Sprawdź aktualizacje".
+
+APLIKACJA KIEROWCY (Android)
+- Link do pobrania na telefon:
+  https://github.com/konradsensor2-afk/flota-spedyja/raw/main/SF_Kierowca.apk
+- W programie: Kierowcy -> Aplikacja kierowcy -> zakładka "Kod dla kierowcy"
+  (kod QR do zeskanowania telefonem, link, wysyłka przez WhatsApp, kod firmy SFK2).
+- Kierowca: pobiera plik -> zezwala na instalację z nieznanych źródeł -> Zainstaluj
+  -> wkleja kod firmy -> "Utwórz konto". Spedytor przyjmuje go w zakładce Kierowcy.
+
+MAPA DLA CIĘŻARÓWEK
+- Trasa dla TIR (wysokość, masa, długość, ADR), płatne odcinki, parkingi TIR, stacje,
+  ograniczenia (niskie wiadukty, tonaż, zakazy).
+- Trasy TIR wymagają darmowego klucza openrouteservice – przycisk "🔑 Trasy TIR" na mapie.
+
+ODINSTALOWANIE
+- "Odinstaluj.bat". Dane w przeglądarce zostają.
+
+KOPIA ZAPASOWA
+- Serwis programu -> Kopia zapasowa -> Pobierz kopię (rób co tydzień).
+
+SERWIS
+- Szewc Konrad, tel. 731 263 588 (także WhatsApp) – menu "Serwis programu" w programie.

@@ -1,0 +1,12 @@
+JAK WGRAĆ NA GITHUB
+
+1. github.com -> New repository -> nazwa: sf-kierowca -> Public -> Create repository.
+2. Kliknij "uploading an existing file" i przeciągnij CAŁĄ ZAWARTOŚĆ folderu sf-kierowca
+   (README.md, .gitignore, foldery aplikacja, panel, supabase). Kliknij "Commit changes".
+3. Po prawej: Releases -> Create a new release -> tag: v2.0 -> tytuł: SF Kierowca 2.0.
+4. Do pola "Attach binaries" przeciągnij plik z folderu do-wydania: SF_Kierowca_2.0.apk.
+5. Publish release.
+6. Link dla kierowców: https://github.com/TWOJA-NAZWA/sf-kierowca/releases/latest
+
+Pliku sf_kierowca.p12 NIE wgrywaj na GitHub.
+Program flota.html celowo nie jest w paczce – to Twój program do sprzedaży, nie wrzucaj go do publicznego repozytorium.
