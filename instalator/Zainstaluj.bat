@@ -72,6 +72,9 @@ echo.
 echo  Twoje dane zostaja na tym komputerze - aktualizacja ich nie kasuje.
 echo  Rob kopie zapasowa: Serwis programu - Kopia zapasowa.
 echo.
+echo  Aplikacja kierowcy na telefon (Android):
+echo  https://github.com/konradsensor2-afk/flota-spedyja/raw/main/SF_Kierowca.apk
+echo.
 choice /C TN /M "Uruchomic program teraz"
 if errorlevel 2 exit /b 0
 start "" wscript.exe "%CEL%\Start.vbs"

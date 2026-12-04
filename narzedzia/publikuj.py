@@ -63,6 +63,10 @@ def zbuduj_instalator():
     nazwa = "Instalator_Spedycja_Flota.bat"
     with zipfile.ZipFile(os.path.join(R, "pelna-wersja", "Instalator_Spedycja_Flota.zip"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(nazwa, bat.encode("utf-8"))
+        apk = "https://github.com/konradsensor2-afk/flota-spedyja/raw/main/SF_Kierowca.apk"
+        z.writestr("Aplikacja kierowcy na telefon.url", ("[InternetShortcut]\r\nURL=" + apk + "\r\n").encode("ascii"))
+        z.writestr("Aplikacja kierowcy na telefon.txt", ("Aplikacja kierowcy SF Kierowca (Android)\r\n\r\nOtworz ten link na telefonie kierowcy:\r\n" + apk +
+                    "\r\n\r\nPo instalacji kierowca wkleja kod firmy z programu (Kierowcy -> Kod dla kierowcy).\r\n").encode("utf-8"))
 
 
 def wydaj(opis):
