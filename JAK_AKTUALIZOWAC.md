@@ -5,7 +5,7 @@
   `program_szyfr/index.html.enc` (AES-256). Klucz do niego jest wyłącznie w bazie Supabase.
 - Program dla klientów leży w Supabase (projekt „konradsensor2-afk's Project”, tabela `sf_wydania`).
   Pobrać go można tylko z **ważnym kluczem licencji** (tabela `sf_licencje`).
-- Klient dostaje instalator (`pelna-wersja/Spedycja_Flota_2.0_Instalator.zip`) + swój klucz.
+- Klient dostaje instalator (`pelna-wersja/Instalator_Spedycja_Flota.zip`) + swój klucz.
   Instalator pobiera program, a przy każdym uruchomieniu sprawdza aktualizacje.
 - Wyłączenie licencji = program u klienta się blokuje (dane klienta zostają, po włączeniu wraca).
 

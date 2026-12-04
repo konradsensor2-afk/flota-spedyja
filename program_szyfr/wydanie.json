@@ -1,12 +1,10 @@
 {
- "wersja": "2.2.0",
+ "wersja": "2.2.1",
  "data": "2026-12-04",
  "opis": [
-  "Kierowcy podzieleni na firmy – każda firma widzi tylko swoich kierowców, zlecenia, wiadomości i zdjęcia",
-  "Kod firmy dla aplikacji kierowcy i dla kolejnych spedytorów (zakładka Kod dla kierowcy)",
-  "Nowa aplikacja SF Kierowca 1.1 – link i kod QR do pobrania na telefon",
-  "Mapa dla ciężarówek, Serwis programu, licencje i automatyczne aktualizacje"
+  "Jeden instalator Spedycji Floty (jeden plik)",
+  "Poprawiony link do pobrania instalatora w Serwisie programu"
  ],
- "sha256": "DF9CF27E4E309B81AD88D1EBA577CB0FAFE00F5D87CD5F046A004B63B068527B",
- "przygotowano": "2026-12-04 19:23"
+ "sha256": "B508FE1674FA30C805412A3989855F4BCE7C4DBF70A80CA7BDBD731C53F0A87F",
+ "przygotowano": "2026-12-04 19:27"
 }

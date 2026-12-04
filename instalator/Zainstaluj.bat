@@ -15,7 +15,7 @@ if exist "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" set "PRZEG=1"
 if not defined PRZEG (
   echo  [UWAGA] Nie znaleziono Google Chrome. Program dziala w Chrome - zainstaluj go teraz.
   start "" "https://www.google.com/chrome/"
-  echo  Po instalacji Chrome uruchom Zainstaluj.bat jeszcze raz.
+  echo  Po instalacji Chrome uruchom instalator jeszcze raz.
   pause
   exit /b 1
 )
@@ -23,7 +23,7 @@ copy /Y "%~dp0pliki\ikona.ico" "%CEL%\ikona.ico" >nul
 copy /Y "%~dp0pliki\Aktualizuj.ps1" "%CEL%\Aktualizuj.ps1" >nul
 copy /Y "%~dp0pliki\Start.vbs" "%CEL%\Start.vbs" >nul
 if not exist "%CEL%\Aktualizuj.ps1" (
-  echo  [BLAD] Nie udalo sie skopiowac plikow. Rozpakuj ZIP i uruchom ponownie.
+  echo  [BLAD] Nie udalo sie wypakowac plikow. Wypakuj ZIP na pulpit i uruchom ponownie.
   pause
   exit /b 1
 )

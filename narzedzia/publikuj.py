@@ -44,6 +44,27 @@ def zip_folder(zip_path, root, files):
             z.write(path, root + "/" + arc)
 
 
+def zbuduj_instalator():
+    import io
+    bat = open(os.path.join(INST, "Zainstaluj.bat"), encoding="utf-8").read().replace("\r\n", "\n")
+    wyciagnij = ('powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=Get-Content -LiteralPath \'%~f0\'; $n=$null; $b=@{}; '
+                 'foreach($l in $t){ if($l.StartsWith(\'#~#\')){ $n=$l.Substring(3).Trim(); $b[$n]=New-Object Text.StringBuilder } elseif($n){ [void]$b[$n].Append($l.Trim()) } }; '
+                 'foreach($k in $b.Keys){ [IO.File]::WriteAllBytes((Join-Path $env:CEL $k), [Convert]::FromBase64String($b[$k].ToString())) }"')
+    stare = "\n".join(l for l in bat.split("\n") if l.startswith('copy /Y "%~dp0pliki\\'))
+    assert stare, "brak linii copy w Zainstaluj.bat"
+    bat = bat.replace(stare, wyciagnij)
+    bat = bat.replace('powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0pliki\\skroty.ps1"', 'powershell -NoProfile -ExecutionPolicy Bypass -File "%CEL%\\skroty.ps1"')
+    assert "%~dp0pliki" not in bat
+    bat = bat.rstrip("\n") + "\n\n:: ---- pliki programu (nie zmieniac) ----\n"
+    for n in ("Aktualizuj.ps1", "Start.vbs", "skroty.ps1", "ikona.ico"):
+        b64 = base64.b64encode(open(os.path.join(INST, n), "rb").read()).decode()
+        bat += "#~#" + n + "\n" + "\n".join(b64[i:i + 100] for i in range(0, len(b64), 100)) + "\n"
+    bat = bat.replace("\n", "\r\n")
+    nazwa = "Instalator_Spedycja_Flota.bat"
+    with zipfile.ZipFile(os.path.join(R, "pelna-wersja", "Instalator_Spedycja_Flota.zip"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr(nazwa, bat.encode("utf-8"))
+
+
 def wydaj(opis):
     k = klucz()
     dane = open(JAWNY, "rb").read()
@@ -60,13 +81,8 @@ def wydaj(opis):
     info = {"wersja": wersja, "data": data, "opis": opis or ["Poprawki i usprawnienia"],
             "sha256": hashlib.sha256(dane).hexdigest().upper(), "przygotowano": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")}
     json.dump(info, open(os.path.join(R, "program_szyfr", "wydanie.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    # instalator (bez programu – program pobiera się z serwera po podaniu klucza licencji)
-    pliki = [(n, os.path.join(INST, n)) for n in ("Zainstaluj.bat", "Odinstaluj.bat", "CZYTAJ_MNIE.txt")]
-    pliki += [("pliki/" + n, os.path.join(INST, n)) for n in ("Aktualizuj.ps1", "Start.vbs", "skroty.ps1", "ikona.ico")]
-    apk = os.path.join(R, "SF_Kierowca.apk")
-    if os.path.exists(apk):
-        pliki.append(("aplikacja_android/SF_Kierowca.apk", apk))
-    zip_folder(os.path.join(R, "pelna-wersja", "Spedycja_Flota_2.0_Instalator.zip"), "Spedycja_Flota_2.0", pliki)
+    # jeden instalator: plik .bat z wbudowanymi plikami (program pobiera się z serwera po podaniu klucza licencji)
+    zbuduj_instalator()
     demo = os.path.join(R, "demo_zrodlo")
     if os.path.isdir(demo):
         zip_folder(os.path.join(R, "demo", "Spedycja_Flota_2.0_DEMO.zip"), "Spedycja_Flota_2.0_DEMO",
